@@ -1,0 +1,28 @@
+# Environment variables
+.env
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE settings
+.vscode/
+
+# Generated evaluation results
+ragas_evaluation/evaluation_results.csv
+ragas_evaluation/retrieval_evaluation_results.csv
+
+# Temporary practice files
+chunking/tempCodeRunnerFile.py
+ml_notes.pdf
+json_test.py
+pract.py
+x.text
+ai_generated_rag.py
+# Unnecessary project folders
+chatbots and tools/
+chunking/
+embedding/
