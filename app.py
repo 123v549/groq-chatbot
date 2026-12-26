@@ -26,8 +26,16 @@
 #     else:
 #         st.warning("Please enter a question.")
 
+import os
 import streamlit as st
 
+# Read API key from Streamlit Cloud Secrets
+try:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+except (KeyError, FileNotFoundError):
+    pass
+
+# Import RAG pipeline after configuring the API key
 from ragas_evaluation.rag_pipeline import run_rag
 
 

@@ -1,21 +1,26 @@
+# import os
+# import asyncio
+# import uuid
+# from dotenv import load_dotenv
+# from groq import Groq 
+# import chromadb
+
+# from ragas_evaluation.evaluate_all_metrics import(
+#     context_precision,
+#     context_recall,
+#     faithfulness,
+#     answer_relevancy,
+#     answer_correctness,
+#     initialize_result_csv,
+#     save_results
+# )
 import os
-import asyncio
-import uuid
 from dotenv import load_dotenv
-from groq import Groq 
+from groq import Groq
 import chromadb
 
-from ragas_evaluation.evaluate_all_metrics import(
-    context_precision,
-    context_recall,
-    faithfulness,
-    answer_relevancy,
-    answer_correctness,
-    initialize_result_csv,
-    save_results
-)
-run_id=str(uuid.uuid4())[:8]
-initialize_result_csv()
+# run_id=str(uuid.uuid4())[:8]
+# initialize_result_csv()
 
 load_dotenv()
 
@@ -55,10 +60,10 @@ def retrieve_documents(question):
         query_texts=[question],
         n_results=3
     )
-    retrieve_documents=results["documents"][0]
+    retrieved_documents=results["documents"][0]
     retrieved_ids=results["ids"][0]
     distances=results["distances"][0]    
-    return retrieve_documents,retrieved_ids,distances
+    return retrieved_documents,retrieved_ids,distances
 
 def filter_documents(documents,distances,threshold=0.9):
     filtered_documents=[]
@@ -72,6 +77,9 @@ def build_context(filtered_documents):
     return context      
 
 def generate_answer(question,context):
+    if not context.strip():
+        return "I don't have enough information to answer this question."
+    
     prompt = f"""
     You are a helpful question-answering assistant.
     
@@ -121,7 +129,7 @@ def run_rag(question):
     }
 
 
-
+"""
 async def evaluate_rag_result(result):
     scores={}
     precision_result=await context_precision.ascore(
@@ -185,7 +193,7 @@ test_cases = [
     }
 ]
 
-
+"""
 # question = "What is machine learning?"
 
 # retrieved_documents, retrieved_ids, distances = retrieve_documents(question)
@@ -194,6 +202,8 @@ test_cases = [
 # print("Retrieved Documents:", retrieved_documents)
 # print("Distances:", distances)
 
+
+"""
 async def main():
     all_scores=[]
     
@@ -228,4 +238,4 @@ async def main():
     
 if __name__ == "__main__":
     asyncio.run(main())
- 
+"""
